@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda</title>
+    <link rel="stylesheet" href="beranda.css">
+
+</head>
+
+<body>
+
+
+    <header>
+        <a href="../profil/profil.html" class="profile" style="text-decoration: none; color: inherit;">
+            <div class="fotoprofile" id="header-foto"></div>
+            <h1 id="header-nama">Profil (Kasir)</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="beranda.html" class="navigasi active">🏠 Beranda</a></li>
+                <li><a href="../transaksi/transaksi.html" class="navigasi">🛒 Transaksi</a></li>
+                <li><a href="../laporanpenjualan/laporan1.html" class="navigasi">📊 Laporan Penjualan</a></li>
+                <li class="item-keluar"><a href="../halamanlogin/halamanlogin.html" class="navigasi" id="keluar">🚪 Keluar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-inner">
+    <!-- Header Ringkas -->
+    <div class="dash-header">
+        <div>
+            <h2>Ringkasan Kasir</h2>
+            <p>Pantau aktivitas toko hari ini</p>
+        </div>
+        <span class="dash-date">Kamis, 26 November 2026</span>
+    </div>
+
+    <div class="dash-banner">
+        <div class="dash-banner-text">
+            <span class="dash-tag">SISTEM POINT OF SALE</span>
+            <h1>Selamat Datang di KELONTONGIN</h1>
+            <p>Siap melayani transaksi pelanggan dengan cepat dan akurat.</p>
+        </div>
+        <a href="../transaksi/transaksi.html" class="dash-btn-primary">+ Transaksi Baru</a>
+    </div>
+
+    <div class="dash-stats">
+        <div class="dash-card">
+            <span class="dash-label">Pendapatan Hari Ini</span>
+            <h3 class="dash-value">Rp 115.000</h3>
+            <span class="dash-trend positive">↑ 12% dari kemarin</span>
+        </div>
+        <div class="dash-card">
+            <span class="dash-label">Total Transaksi</span>
+            <h3 class="dash-value">38 Struk</h3>
+            <span class="dash-trend">Shift aktif saat ini</span>
+        </div>
+        <div class="dash-card">
+            <span class="dash-label">Produk Terjual</span>
+            <h3 class="dash-value">114 Item</h3>
+            <span class="dash-trend">Terlaris: Sembako</span>
+        </div>
+    </div>
+
+    <h4 class="dash-subtitle">Akses Cepat</h4>
+    <div class="dash-actions">
+        <a href="../transaksi/transaksi.html" class="dash-action-item">
+            <div class="dash-icon">🛒</div>
+            <div>
+                <strong>Mulai Kasir</strong>
+                <p>Input belanjaan pelanggan</p>
+            </div>
+        </a>
+        <a href="../laporanpenjualan/laporan1.html" class="dash-action-item">
+            <div class="dash-icon">📊</div>
+            <div>
+                <strong>Laporan Penjualan</strong>
+                <p>Cek riwayat & tutup kasir</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+
+
+    <script src="../profil/semuaprofil.js"></script>
+</body>
+
+</html>

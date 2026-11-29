@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barang Terlaris - Laporan Penjualan</title>
+    <link rel="stylesheet" href="laporan.css">
+    
+</head>
+
+<body>
+
+    <header>
+        <a href="../profil/profil.html" class="profile">
+            <div class="fotoprofile" id="header-foto"></div>
+            <h1 id="header-nama">Profil (Kasir)</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../beranda/beranda.html" class="navigasi">🏠 Beranda</a></li>
+                <li><a href="../transaksi/transaksi.html" class="navigasi">🛒 Transaksi</a></li>
+                <li><a href="laporan1.html" class="navigasi active">📊 Laporan Penjualan</a></li>
+                <li class="item-keluar"><a href="../halamanlogin/halamanlogin.html" class="navigasi" id="keluar">🚪 Keluar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="atas">
+        <h2 class="judul">Laporan Penjualan</h2>
+        <div class="nav">
+            <a href="laporan1.html" class="pindah">Riwayat Transaksi</a>
+            <a href="laporan2.html" class="pindah active">Barang Terlaris</a>
+        </div>
+    </div>
+
+    <div class="baris">
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Produk Paling Laris</span>
+            <span class="tulisaninti" id="pendapatan">Beras 5KG</span>
+        </div>
+
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Kategori Terlaris</span>
+            <span class="tulisaninti">Sembako</span>
+        </div>
+
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Penjualan Tertinggi</span>
+            <span class="tulisaninti">20 Terjual</span>
+        </div>
+    </div>
+
+    <div class="tabel">
+        <div class="tabelpenjualan">
+            <h3>Peringkat Barang Terlaris</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-rank">Peringkat</th>
+                        <th class="col-produk">Nama Produk</th>
+                        <th class="col-kategori">Kategori</th>
+                        <th class="col-satuan">Harga Satuan</th>
+                        <th class="col-terjual">Terjual</th>
+                        <th class="col-omzet">Total Pendapatan</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-terlaris">
+                    <tr>
+                        <td><span class="badge-id rank-1">#1</span></td>
+                        <td>Beras Premium 5kg</td>
+                        <td>Sembako</td>
+                        <td>Rp 75.000</td>
+                        <td>20</td>
+                        <td class="teks-harga">Rp 1.500.000</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-id rank-top">#2</span></td>
+                        <td>Gula Pasir 1kg</td>
+                        <td>Sembako</td>
+                        <td>Rp 12.000</td>
+                        <td>15</td>
+                        <td class="teks-harga">Rp 180.000</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-id rank-top">#3</span></td>
+                        <td>Minyak 1L</td>
+                        <td>Sembako</td>
+                        <td>Rp 20.000</td>
+                        <td>10</td>
+                        <td class="teks-harga">Rp 200.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../profil/semuaprofil.js"></script>
+</body>
+
+</html>

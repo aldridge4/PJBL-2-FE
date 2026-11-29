@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="transaksi.css">
+</head>
+
+<body style="background-color: white; padding: 5px;">
+
+    <div class="posisiproduk">
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/boyki.jpg" alt="Boyki" class="fotoproduk">
+                <div class="namaproduk">Boyki </div>
+                <div class="stokproduk">Stok: 20</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/chiki.jpg" alt="Chiki" class="fotoproduk">
+                <div class="namaproduk">Chiki</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/chocolatos.jpg" alt="Chocolatos" class="fotoproduk">
+                <div class="namaproduk">Chocolatos</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 1.500</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/m enak.jpg" alt="Mie Enak" class="fotoproduk">
+                <div class="namaproduk">Mie Enak</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/m kremes.jpg" alt="Mie Kremes" class="fotoproduk">
+                <div class="namaproduk">Mie Kremes</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/malkis.jpg" alt="Malkis" class="fotoproduk">
+                <div class="namaproduk">Malkis</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/piatos.jpg" alt="Piatos" class="fotoproduk">
+                <div class="namaproduk">Piatos</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="makananringan/taro.jpg" alt="Taro" class="fotoproduk">
+                <div class="namaproduk">Taro</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const semuaTombolTambah = document.querySelectorAll(".tambah");
+
+            semuaTombolTambah.forEach((tombol) => {
+                tombol.addEventListener("click", function () {
+                    const kotak = this.closest(".kotakproduk");
+
+                    const namaProduk = kotak.querySelector(".namaproduk").innerText.trim();
+
+                    const teksHarga = kotak.querySelector(".hargaproduk").innerText;
+                    const hargaAngka = parseInt(teksHarga.replace(/[^0-9]/g, ""), 10);
+
+                    window.parent.postMessage(
+                        {
+                            type: "TAMBAH_PRODUK",
+                            produk: {
+                                nama: namaProduk,
+                                harga: hargaAngka,
+                            },
+                        },
+                        "*"
+                    );
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

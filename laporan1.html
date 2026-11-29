@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan</title>
+    <link rel="stylesheet" href="laporan.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="../profil/profil.html" class="profile">
+            <div class="fotoprofile" id="header-foto"></div>
+            <h1 id="header-nama">Profil (Kasir)</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../beranda/beranda.html" class="navigasi">🏠 Beranda</a></li>
+                <li><a href="../transaksi/transaksi.html" class="navigasi">🛒 Transaksi</a></li>
+                <li><a href="laporan1.html" class="navigasi active">📊 Laporan Penjualan</a></li>
+                <li class="item-keluar"><a href="../halamanlogin/halamanlogin.html" class="navigasi" id="keluar">🚪 Keluar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="atas">
+        <h2 class="judul">Laporan Penjualan</h2>
+        <div class="nav">
+            <a href="laporan1.html" class="pindah active">Riwayat Transaksi</a>
+            <a href="laporan2.html" class="pindah">Barang Terlaris</a>
+        </div>
+    </div>
+
+    <div class="baris">
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Pendapatan Hari Ini</span>
+            <span class="tulisaninti" id="pendapatan">Rp 115.000</span>
+        </div>
+
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Total Penjualan Produk</span>
+            <span class="tulisaninti">50 Produk</span>
+        </div>
+
+        <div class="kotakpenjualan">
+            <span class="tulisanatas">Total Transaksi</span>
+            <span class="tulisaninti">10 Transaksi</span>
+        </div>
+    </div>
+
+    <div class="tabel">
+        <div class="tabelpenjualan">
+            <h3>Riwayat Transaksi</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th class="id">ID Transaksi</th>
+                        <th class="waktu">Waktu</th>
+                        <th class="nama">Nama Produk</th>
+                        <th class="jumlah">Jumlah</th>
+                        <th class="harga">Total Harga</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-riwayat">
+                    <tr>
+                        <td><span class="badge-id">TRX_01</span></td>
+                        <td>08.23</td>
+                        <td>Beras 5KG</td>
+                        <td>1</td>
+                        <td class="teks-harga">Rp 75.000</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge-id">TRX_02</span></td>
+                        <td>09.10</td>
+                        <td>Minyak Goreng 2L</td>
+                        <td>1</td>
+                        <td class="teks-harga">Rp 40.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../profil/semuaprofil.js"></script>
+</body>
+
+</html>

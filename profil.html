@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Profil Akun</title>
+    <link rel="stylesheet" href="profil.css">
+</head>
+
+<body>
+
+    <div class="kartu-profil">
+        <h2>Pengaturan Profil</h2>
+        <div class="preview-foto" id="preview-foto"></div>
+
+        <form id="form-profil">
+            <div class="grup-input">
+                <label for="input-foto">Ubah Foto Profil</label>
+                <input type="file" id="input-foto" accept="image/*">
+            </div>
+
+            <div class="grup-input">
+                <label for="input-nama">Nama / Jabatan Profil</label>
+                <input type="text" id="input-nama" placeholder="Contoh: Budi (Kasir)" required>
+            </div>
+
+            <button type="submit" class="tombol-simpan">Simpan Perubahan</button>
+            <button type="button" id="tombol-reset" class="tombol-reset">Reset ke Default</button>
+        </form>
+
+        <a href="../beranda/beranda.html" class="tombol-kembali">← Kembali ke Halaman Awal</a>
+    </div>
+
+    <script src="profil.js"></script>
+</body>
+
+</html>

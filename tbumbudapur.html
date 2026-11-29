@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="transaksi.css">
+</head>
+
+<body style="background-color: white; padding: 5px;">
+
+    <div class="posisiproduk">
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/balado.jpg" alt="Balado" class="fotoproduk">
+                <div class="namaproduk">Balado </div>
+                <div class="stokproduk">Stok: 20</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/bawangputih.jpg" alt="Bawang Putih" class="fotoproduk">
+                <div class="namaproduk">Bawang Putih</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/bumbumarinasi.jpg" alt="Bumbu Marinasi" class="fotoproduk">
+                <div class="namaproduk">Bumbu Marinasi</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/kecapbotol.jpg" alt="Kecap Botol" class="fotoproduk">
+                <div class="namaproduk">Kecap Botol</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 8.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/Lada.jpg" alt="Lada" class="fotoproduk">
+                <div class="namaproduk">Lada</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/saussambal.jpg" alt="Saus Sambal" class="fotoproduk">
+                <div class="namaproduk">Saus Sambal</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 8.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/saustiram.jpg" alt="Saus Tiram" class="fotoproduk">
+                <div class="namaproduk">Saus Tiram</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 8.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/saustomat.jpg" alt="Saus Tomat" class="fotoproduk">
+                <div class="namaproduk">Saus Tomat</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 8.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="bumbu/tepungsajikuserbaguna.jpg" alt="Tepung Serbaguna" class="fotoproduk">
+                <div class="namaproduk">Tepung Serbaguna</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 2.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const semuaTombolTambah = document.querySelectorAll(".tambah");
+
+            semuaTombolTambah.forEach((tombol) => {
+                tombol.addEventListener("click", function () {
+                    const kotak = this.closest(".kotakproduk");
+
+                    const namaProduk = kotak.querySelector(".namaproduk").innerText.trim();
+
+                    const teksHarga = kotak.querySelector(".hargaproduk").innerText;
+                    const hargaAngka = parseInt(teksHarga.replace(/[^0-9]/g, ""), 10);
+
+                    window.parent.postMessage(
+                        {
+                            type: "TAMBAH_PRODUK",
+                            produk: {
+                                nama: namaProduk,
+                                harga: hargaAngka,
+                            },
+                        },
+                        "*"
+                    );
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

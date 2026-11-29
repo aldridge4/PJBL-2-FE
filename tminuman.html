@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="transaksi.css">
+</head>
+
+<body style="background-color: white; padding: 5px;">
+
+    <div class="posisiproduk">
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/tehcelup.jpg" alt="Teh Celup" class="fotoproduk">
+                <div class="namaproduk">Teh Celup</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 7.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/susu.jpg" alt="Susu" class="fotoproduk">
+                <div class="namaproduk">Susu</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 8.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/susu kecil.jpg" alt="Susu Kecil" class="fotoproduk">
+                <div class="namaproduk">Susu Kecil</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 5.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/airputih.jpg" alt="Air Putih" class="fotoproduk">
+                <div class="namaproduk">Air Putih</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 4.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/tehpucuk.jpg" alt="Teh Pucuk" class="fotoproduk">
+                <div class="namaproduk">Teh Pucuk</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 5.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+
+        <div class="kotakproduk">
+            <div>
+                <img src="minuman/pocari.jpg" alt="Pocari Sweat" class="fotoproduk">
+                <div class="namaproduk">Pocari Sweat</div>
+                <div class="stokproduk">Stok: 50</div>
+            </div>
+            <div class="barisbawah">
+                <span class="hargaproduk">Rp 5.000</span>
+                <button class="tambah">+ Tambah</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const semuaTombolTambah = document.querySelectorAll(".tambah");
+
+            semuaTombolTambah.forEach((tombol) => {
+                tombol.addEventListener("click", function () {
+                    const kotak = this.closest(".kotakproduk");
+
+                    const namaProduk = kotak.querySelector(".namaproduk").innerText.trim();
+
+                    const teksHarga = kotak.querySelector(".hargaproduk").innerText;
+                    const hargaAngka = parseInt(teksHarga.replace(/[^0-9]/g, ""), 10);
+
+                    window.parent.postMessage(
+                        {
+                            type: "TAMBAH_PRODUK",
+                            produk: {
+                                nama: namaProduk,
+                                harga: hargaAngka,
+                            },
+                        },
+                        "*"
+                    );
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
