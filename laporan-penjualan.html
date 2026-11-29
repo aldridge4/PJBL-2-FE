@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan - Admin</title>
+    <!-- Ikon Modern Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="laporan-penjualan.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR ADMIN -->
+    <header>
+        <div class="profile">
+            <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+            <h1>Profil (Admin)</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="beranda.html" class="navigasi">Beranda</a></li>
+                <li><a href="kelolabarang.html" class="navigasi">Kelola Data Barang</a></li>
+                <li><a href="transaksi.html" class="navigasi">Transaksi</a></li>
+                <li><a href="laporan-penjualan.html" class="navigasi active">Laporan Penjualan</a></li>
+                <li><a href="kelola-akun-kasir.html" class="navigasi">Kelola Akun Kasir</a></li>
+                <li><a href="login.html" class="navigasi">Keluar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        <!-- BAR ATAS (Judul + Filter Periode + Sub-navigasi) -->
+        <div class="atas">
+            <div>
+                <h2 class="judul">Laporan Penjualan</h2>
+                <p class="subjudul" id="label-periode">Menampilkan rekap penjualan: <strong>Hari Ini (28 Nov 2026)</strong></p>
+            </div>
+
+            <div class="kontrol-kanan">
+                <!-- Filter Periode: Harian, Mingguan, Bulanan -->
+                <div class="filter-periode" role="group" aria-label="Filter Periode Laporan">
+                    <button type="button" class="btn-periode active" data-periode="harian">Harian</button>
+                    <button type="button" class="btn-periode" data-periode="mingguan">Mingguan</button>
+                    <button type="button" class="btn-periode" data-periode="bulanan">Bulanan</button>
+                </div>
+
+                <div class="divider-vertikal"></div>
+
+                <!-- Sub-menu halaman -->
+                <div class="nav">
+                    <a href="laporan-penjualan.html" class="pindah active">Riwayat Transaksi</a>
+                    <a href="laporan-penjualan2.html" class="pindah">Barang Terlaris</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 KARTU RINGKASAN -->
+        <div class="baris">
+            <div class="kotakpenjualan">
+                <span class="tulisanatas" id="judul-pendapatan">Pendapatan Hari Ini</span>
+                <span class="tulisaninti" id="pendapatan">Rp 1.450.000</span>
+            </div>
+
+            <div class="kotakpenjualan">
+                <span class="tulisanatas">Total Penjualan Produk</span>
+                <span class="tulisaninti" id="total-produk">114 Produk</span>
+            </div>
+
+            <div class="kotakpenjualan">
+                <span class="tulisanatas">Total Transaksi</span>
+                <span class="tulisaninti" id="total-transaksi">38 Transaksi</span>
+            </div>
+        </div>
+
+        <!-- TABEL RIWAYAT TRANSAKSI -->
+        <div class="tabel">
+            <div class="tabelpenjualan">
+                <div class="tabel-header-flex">
+                    <div class="judul-tabel-wrap">
+                        <h3 id="judul-tabel">Riwayat Transaksi (Harian)</h3>
+                        <span class="info-hasil" id="info-hasil"></span>
+                    </div>
+
+                    <form class="toolbar-tabel" id="form-filter">
+                        <!-- Rentang tanggal (hanya Mingguan & Bulanan) -->
+                        <div class="filter-tanggal" id="filter-tanggal" hidden>
+                            <label class="filter-item">
+                                <span>Dari</span>
+                                <input type="date" id="tanggal-dari">
+                            </label>
+                            <label class="filter-item">
+                                <span>Sampai</span>
+                                <input type="date" id="tanggal-sampai">
+                            </label>
+                        </div>
+
+                        <!-- Filter kasir (semua periode) -->
+                        <label class="filter-item">
+                            <span>Kasir</span>
+                            <select id="filter-kasir">
+                                <option value="semua">Semua Kasir</option>
+                                <option value="Kasir 1">Kasir 1</option>
+                                <option value="Kasir 2">Kasir 2</option>
+                                <option value="Kasir 3">Kasir 3</option>
+                            </select>
+                        </label>
+
+                        <!-- Cari & Reset (hanya Mingguan & Bulanan) -->
+                        <button type="submit" class="btn-cari" id="btn-cari" hidden>Cari</button>
+                        <button type="button" class="btn-reset" id="btn-reset" hidden>Reset</button>
+                    </form>
+                </div>
+
+                <div class="pesan-error" id="pesan-error" hidden></div>
+
+                <div class="tabel-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="id">NO NOTA</th>
+                            <th class="waktu">Waktu / Tanggal</th>
+                            <th class="kasir">Kasir</th>
+                            <th class="nama">Nama Produk</th>
+                            <th class="jumlah">Jumlah</th>
+                            <th class="harga">Total Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-riwayat">
+                        <!-- Data otomatis diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT: FILTER PERIODE, PENCARIAN TANGGAL, DAN FILTER KASIR -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ==========================================================
+            // DATA TRANSAKSI (CONTOH)
+            // Ganti isi array ini dengan data transaksi dari database.
+            // Tanggal wajib format 'YYYY-MM-DD' agar pencarian tanggal berjalan.
+            // ==========================================================
+            const semuaTransaksi = [
+                { id: 'TRX_001', tanggal: '2026-11-01', waktu: '09.12', kasir: 'Kasir 1', nama: 'Beras 5KG, Minyak Goreng 2L', jumlah: 3, harga: 165000 },
+                { id: 'TRX_002', tanggal: '2026-11-01', waktu: '13.40', kasir: 'Kasir 2', nama: 'Gula Pasir 1KG, Teh Celup', jumlah: 5, harga: 62000 },
+                { id: 'TRX_003', tanggal: '2026-11-02', waktu: '10.30', kasir: 'Kasir 3', nama: 'Telur Ayam 1 Rak, Mie Instan', jumlah: 6, harga: 98000 },
+                { id: 'TRX_004', tanggal: '2026-11-03', waktu: '16.05', kasir: 'Kasir 1', nama: 'Susu UHT 1L, Roti Tawar', jumlah: 4, harga: 58000 },
+                { id: 'TRX_005', tanggal: '2026-11-05', waktu: '11.20', kasir: 'Kasir 2', nama: 'Kopi Kapal Api 380g, Snack Kemasan', jumlah: 4, harga: 84000 },
+                { id: 'TRX_006', tanggal: '2026-11-09', waktu: '10.25', kasir: 'Kasir 3', nama: 'Beras 5KG, Telur Ayam 1 Rak', jumlah: 5, harga: 105000 },
+                { id: 'TRX_007', tanggal: '2026-11-15', waktu: '11.00', kasir: 'Kasir 1', nama: 'Minyak Goreng 2L, Gula Pasir 1KG', jumlah: 4, harga: 92000 },
+                { id: 'TRX_008', tanggal: '2026-11-18', waktu: '16.40', kasir: 'Kasir 2', nama: 'Kopi Kapal Api 380g, Mie Instan', jumlah: 6, harga: 118000 },
+                { id: 'TRX_010', tanggal: '2026-11-22', waktu: '10.05', kasir: 'Kasir 1', nama: 'Paket Sembako Lengkap (3x)', jumlah: 9, harga: 450000 },
+                { id: 'TRX_018', tanggal: '2026-11-24', waktu: '15.30', kasir: 'Kasir 3', nama: 'Beras 10KG, Minyak Goreng 5L', jumlah: 4, harga: 310000 },
+                { id: 'TRX_029', tanggal: '2026-11-26', waktu: '12.00', kasir: 'Kasir 2', nama: 'Snack & Minuman Kemasan Dus', jumlah: 12, harga: 520000 },
+                { id: 'TRX_042', tanggal: '2026-11-28', waktu: '08.23', kasir: 'Kasir 1', nama: 'Beras 5KG, Minyak 2L', jumlah: 2, harga: 115000 },
+                { id: 'TRX_043', tanggal: '2026-11-28', waktu: '09.10', kasir: 'Kasir 1', nama: 'Gula Pasir 1KG, Kopi Kapal Api', jumlah: 4, harga: 48000 },
+                { id: 'TRX_044', tanggal: '2026-11-28', waktu: '11.45', kasir: 'Kasir 2', nama: 'Telur Ayam 1 Rak, Mie Instan', jumlah: 6, harga: 82000 },
+                { id: 'TRX_045', tanggal: '2026-11-28', waktu: '13.15', kasir: 'Kasir 2', nama: 'Susu UHT 1L, Roti Tawar', jumlah: 3, harga: 45000 },
+                { id: 'TRX_046', tanggal: '2026-11-28', waktu: '17.20', kasir: 'Kasir 1', nama: 'Beras 5KG, Gula Pasir 2KG', jumlah: 5, harga: 145000 }
+            ];
+
+            // ==========================================================
+            // KONFIGURASI TIAP PERIODE
+            // dari / sampai  : rentang tanggal yang dicakup periode ini
+            // pakaiTanggal   : tampilkan pencarian tanggal atau tidak
+            // ==========================================================
+            const periode = {
+                harian: {
+                    label: 'Hari Ini (28 Nov 2026)',
+                    dari: '2026-11-28',
+                    sampai: '2026-11-28',
+                    pakaiTanggal: false,
+                    judulPendapatan: 'Pendapatan Hari Ini',
+                    judulTabel: 'Riwayat Transaksi (Harian)'
+                },
+                mingguan: {
+                    label: 'Minggu Ini (22 - 28 Nov 2026)',
+                    dari: '2026-11-22',
+                    sampai: '2026-11-28',
+                    pakaiTanggal: true,
+                    judulPendapatan: 'Pendapatan Minggu Ini',
+                    judulTabel: 'Riwayat Transaksi (Mingguan)'
+                },
+                bulanan: {
+                    label: 'Bulan Ini (November 2026)',
+                    dari: '2026-11-01',
+                    sampai: '2026-11-30',
+                    pakaiTanggal: true,
+                    judulPendapatan: 'Pendapatan Bulan Ini',
+                    judulTabel: 'Riwayat Transaksi (Bulanan)'
+                }
+            };
+
+            const NAMA_BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+            // Filter yang sedang aktif
+            const state = { periode: 'harian', dari: '', sampai: '', kasir: 'semua' };
+
+            // Elemen halaman
+            const tombolPeriode = document.querySelectorAll('.btn-periode');
+            const labelPeriode = document.getElementById('label-periode');
+            const judulPendapatan = document.getElementById('judul-pendapatan');
+            const elPendapatan = document.getElementById('pendapatan');
+            const elProduk = document.getElementById('total-produk');
+            const elTransaksi = document.getElementById('total-transaksi');
+            const judulTabel = document.getElementById('judul-tabel');
+            const infoHasil = document.getElementById('info-hasil');
+            const tbody = document.getElementById('tabel-riwayat');
+            const formFilter = document.getElementById('form-filter');
+            const grupTanggal = document.getElementById('filter-tanggal');
+            const btnCari = document.getElementById('btn-cari');
+            const inputDari = document.getElementById('tanggal-dari');
+            const inputSampai = document.getElementById('tanggal-sampai');
+            const pesanError = document.getElementById('pesan-error');
+            const filterKasir = document.getElementById('filter-kasir');
+            const btnReset = document.getElementById('btn-reset');
+
+            // ---------- Fungsi bantu ----------
+
+            // '2026-11-05' -> '05 Nov 2026'
+            function formatTanggal(iso) {
+                const [tahun, bulan, hari] = iso.split('-');
+                return `${hari} ${NAMA_BULAN[Number(bulan) - 1]} ${tahun}`;
+            }
+
+            // 1450000 -> '1.450.000'
+            function formatAngka(n) {
+                return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+
+            function tampilkanError(pesan) {
+                pesanError.textContent = pesan;
+                pesanError.hidden = pesan === '';
+            }
+
+            // ---------- Filter data ----------
+
+            function ambilTransaksi() {
+                const p = periode[state.periode];
+
+                // Jika tanggal dikosongkan, pakai batas awal/akhir periode
+                const awal = state.dari || p.dari;
+                const akhir = state.sampai || p.sampai;
+
+                // Tanggal ISO (YYYY-MM-DD) bisa dibandingkan langsung sebagai teks
+                return semuaTransaksi.filter(t =>
+                    t.tanggal >= awal &&
+                    t.tanggal <= akhir &&
+                    (state.kasir === 'semua' || t.kasir === state.kasir)
+                );
+            }
+
+            function terapkanTanggal(e) {
+                e.preventDefault();
+
+                const p = periode[state.periode];
+                const awal = inputDari.value || p.dari;
+                const akhir = inputSampai.value || p.sampai;
+
+                if (awal > akhir) {
+                    tampilkanError('Tanggal akhir harus sama dengan atau setelah tanggal awal.');
+                    return;
+                }
+                if (awal < p.dari || akhir > p.sampai) {
+                    tampilkanError(`Pilih tanggal antara ${formatTanggal(p.dari)} dan ${formatTanggal(p.sampai)}.`);
+                    return;
+                }
+
+                state.dari = inputDari.value;
+                state.sampai = inputSampai.value;
+                tampilkanError('');
+                render();
+            }
+
+            // ---------- Tampilan ----------
+
+            function render() {
+                const p = periode[state.periode];
+                const data = ambilTransaksi();
+                const adaFilter = state.dari !== '' || state.sampai !== '' || state.kasir !== 'semua';
+
+                // Keterangan di bawah judul hanya berisi periode. Filter tanggal dan kasir
+                // tidak ditambahkan di sini karena akan membuat bar atas berubah tinggi.
+                labelPeriode.innerHTML = `Menampilkan rekap penjualan: <strong>${p.label}</strong>`;
+
+                // Kartu ringkasan: selalu dihitung dari data yang tampil,
+                // jadi angka kartu selalu cocok dengan isi tabel
+                const totalHarga = data.reduce((sum, t) => sum + t.harga, 0);
+                const totalItem = data.reduce((sum, t) => sum + t.jumlah, 0);
+                judulPendapatan.textContent = adaFilter ? 'Pendapatan (Sesuai Filter)' : p.judulPendapatan;
+                elPendapatan.textContent = 'Rp ' + formatAngka(totalHarga);
+                elProduk.textContent = formatAngka(totalItem) + ' Produk';
+                elTransaksi.textContent = formatAngka(data.length) + ' Transaksi';
+
+                judulTabel.textContent = p.judulTabel;
+                infoHasil.textContent = `${data.length} transaksi ditemukan`;
+
+                // Isi tabel
+                tbody.innerHTML = '';
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="baris-kosong">
+                                Tidak ada transaksi di rentang ini. Ubah tanggal atau pilih kasir lain.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge-id">${item.id}</span></td>
+                        <td>${formatTanggal(item.tanggal)}, ${item.waktu}</td>
+                        <td><span class="badge-kasir">${item.kasir}</span></td>
+                        <td>${item.nama}</td>
+                        <td>${item.jumlah}</td>
+                        <td class="teks-harga">Rp ${formatAngka(item.harga)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // ---------- Aksi pengguna ----------
+
+            function aturPeriode(kunci) {
+                const p = periode[kunci];
+                if (!p) return;
+
+                state.periode = kunci;
+                state.dari = '';
+                state.sampai = '';
+
+                // Batasi pilihan tanggal sesuai periode
+                inputDari.value = '';
+                inputSampai.value = '';
+                inputDari.min = inputSampai.min = p.dari;
+                inputDari.max = inputSampai.max = p.sampai;
+
+                // Rentang tanggal, tombol Cari, dan Reset hanya untuk Mingguan & Bulanan
+                grupTanggal.hidden = !p.pakaiTanggal;
+                btnCari.hidden = !p.pakaiTanggal;
+                btnReset.hidden = !p.pakaiTanggal;
+
+                tampilkanError('');
+                render();
+            }
+
+            tombolPeriode.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    tombolPeriode.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    aturPeriode(this.getAttribute('data-periode'));
+                });
+            });
+
+            formFilter.addEventListener('submit', terapkanTanggal);
+
+            filterKasir.addEventListener('change', function () {
+                state.kasir = this.value;
+                render();
+            });
+
+            btnReset.addEventListener('click', function () {
+                state.dari = '';
+                state.sampai = '';
+                state.kasir = 'semua';
+                inputDari.value = '';
+                inputSampai.value = '';
+                filterKasir.value = 'semua';
+                tampilkanError('');
+                render();
+            });
+
+            // Tampilan awal
+            aturPeriode('harian');
+        });
+    </script>
+
+</body>
+
+</html>

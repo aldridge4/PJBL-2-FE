@@ -1,136 +1,140 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transaksi</title>
-    <link rel="stylesheet" href="transaksi.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - Admin</title>
+  <link rel="stylesheet" href="transaksi.css">
 </head>
-
 <body>
+  <div class="layout">
 
+    <!-- SIDEBAR -->
     <header>
-        <a href="../profil/profil.html" class="profile" style="text-decoration: none; color: inherit;">
-            <div class="fotoprofile" id="header-foto"></div>
-            <h1 id="header-nama">Profil (Kasir)</h1>
-        </a>
-        <nav>
-            <ul>
-                <li><a href="../beranda/beranda.html" class="navigasi">🏠 Beranda</a></li>
-                <li><a href="transaksi.html" class="navigasi active">🛒 Transaksi</a></li>
-                <li><a href="../laporanpenjualan/laporan1.html" class="navigasi">📊 Laporan Penjualan</a></li>
-                <li class="item-keluar"><a href="../halamanlogin/halamanlogin.html" class="navigasi" id="keluar">🚪 Keluar</a></li>
-            </ul>
-        </nav>
+      <div class="profile">
+        <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+        <h1>Profil (Admin)</h1>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="beranda.html" class="navigasi">Beranda</a></li>
+          <li><a href="kelolabarang.html" class="navigasi">Kelola Data Barang</a></li>
+          <li><a href="transaksi.html" class="navigasi active">Transaksi</a></li>
+          <li><a href="laporan-penjualan.html" class="navigasi">Laporan Penjualan</a></li>
+          <li><a href="kelola-akun-kasir.html" class="navigasi">Kelola Akun Kasir</a></li>
+          <li><a href="login.html" class="navigasi">Keluar</a></li>
+        </ul>
+      </nav>
     </header>
 
+    <!-- KONTEN UTAMA -->
     <main class="halamanutama">
 
-        <div class="areatengah">
-            <form action="/search" method="get" class="searchcontainer">
-                <input type="search" name="q" placeholder="Cari sesuatu..." required>
-                <button type="submit">Cari</button>
-            </form>
+      <div class="areatengah">
+        <form action="/search" method="get" class="searchcontainer">
+          <input type="search" name="q" placeholder="Cari sesuatu..." required>
+          <button type="submit">Cari</button>
+        </form>
 
-            <h2>Pilih Kategori</h2>
+        <h2>Pilih Kategori</h2>
 
-            <div class="kategoribarang">
-                <a href="semua.html" target="frame-produk" class="kategori active">Semua</a>
-                <a href="sembako.html" target="frame-produk" class="kategori">Sembako</a>
-                <a href="tminuman.html" target="frame-produk" class="kategori">Minuman</a>
-                <a href="tmakananringan.html" target="frame-produk" class="kategori">Makanan Ringan</a>
-                <a href="tbumbudapur.html" target="frame-produk" class="kategori">Bumbu Dapur</a>
-                <a href="trumahtangga.html" target="frame-produk" class="kategori">K. Rumah Tangga</a>
-                <a href="tkamarmandi.html" target="frame-produk" class="kategori">K. Kamar Mandi</a>
-            </div>
-
-            <iframe name="frame-produk" src="semua.html" width="100%" height="500px" style="border: none;"></iframe>
+        <div class="kategoribarang">
+          <a href="semua.html" target="frame-produk" class="kategori active">Semua</a>
+          <a href="sembako.html" target="frame-produk" class="kategori">Sembako</a>
+          <a href="tminuman.html" target="frame-produk" class="kategori">Minuman</a>
+          <a href="tmakananringan.html" target="frame-produk" class="kategori">Makanan Ringan</a>
+          <a href="tbumbudapur.html" target="frame-produk" class="kategori">Bumbu Dapur</a>
+          <a href="trumahtangga.html" target="frame-produk" class="kategori">K. Rumah Tangga</a>
+          <a href="tkamarmandi.html" target="frame-produk" class="kategori">K. Kamar Mandi</a>
         </div>
 
-        <aside class="sidebarkanan">
-            <h3>Detail Transaksi</h3>
-            <hr>
+        <iframe name="frame-produk" src="semua.html" width="100%" height="500px" style="border: none;"></iframe>
+      </div>
 
-            <div class="daftarbelanja">
-                <p class="nama">Daftar Belanja</p>
-                <ul id="daftarbelanja"></ul>
+      <!-- SIDEBAR KANAN (DETAIL TRANSAKSI) -->
+      <aside class="sidebarkanan">
+        <h3>Detail Transaksi</h3>
+        <hr>
 
-                <p class="ringkasan">Ringkasan Pembayaran</p>
-                <ul id="pembayaran"></ul>
+        <div class="daftarbelanja">
+          <p class="nama">Daftar Belanja</p>
+          <ul id="daftarbelanja"></ul>
 
-                <p class="bayar">Total Bayar</p>
-                <ul id="totalbayar"></ul>
+          <p class="ringkasan">Ringkasan Pembayaran</p>
+          <ul id="pembayaran"></ul>
+
+          <p class="bayar">Total Bayar</p>
+          <ul id="totalbayar"></ul>
+        </div>
+
+        <p class="pilihmetode">Pilih Metode Pembayaran</p>
+        <form id="formSidebar">
+          <div class="opsicontainer">
+            <label class="kotakopsi">
+              <input class="pembayaran" type="radio" name="metode_pembayaran" value="qris"
+                onchange="pilihMetode('qris')" required>
+              <span>QRIS</span>
+            </label>
+
+            <label class="kotakopsi">
+              <input class="pembayaran" type="radio" name="metode_pembayaran" value="cash"
+                onchange="pilihMetode('cash')">
+              <span>Tunai</span>
+            </label>
+          </div>
+
+          <div id="tampilanQris" class="kotak-detail-bayar" style="display: none;">
+            <p>Silakan pindai kode QR di bawah ini:</p>
+            <img src="../metodepembayaran/qr.jpg" alt="QRIS" class="gambar-qr">
+            <p><strong>Total Tagihan: <span id="qrisTotalTagihan">Rp 0</span></strong></p>
+          </div>
+
+          <div id="tampilanCash" class="kotak-detail-bayar" style="display: none;">
+            <div class="detail-cash">
+              <div class="baris">
+                <span>Total Belanja</span>
+                <strong id="popupTotalTagihan">Rp 0</strong>
+              </div>
+
+              <div class="baris">
+                <label for="inputUang">Uang Diterima</label>
+                <input type="number" id="inputUang" class="input-uang" placeholder="0" min="0"
+                  oninput="hitungKembalian()">
+              </div>
+
+              <hr class="garis-pemisah">
+
+              <div class="baris">
+                <span>Kembalian</span>
+                <strong id="popupKembalian">Rp 0</strong>
+              </div>
             </div>
+          </div>
 
-            <p class="pilihmetode">Pilih Metode Pembayaran</p>
-            <form id="formSidebar">
-                <div class="opsicontainer">
-                    <label class="kotakopsi">
-                        <input class="pembayaran" type="radio" name="metode_pembayaran" value="qris"
-                            onchange="pilihMetode('qris')" required>
-                        <span>QRIS</span>
-                    </label>
-
-                    <label class="kotakopsi">
-                        <input class="pembayaran" type="radio" name="metode_pembayaran" value="cash"
-                            onchange="pilihMetode('cash')">
-                        <span>Tunai</span>
-                    </label>
-                </div>
-
-                <div id="tampilanQris" class="kotak-detail-bayar" style="display: none;">
-                    <p>Silakan pindai kode QR di bawah ini:</p>
-                    <img src="../metodepembayaran/qr.jpg" alt="QRIS" class="gambar-qr">
-                    <p><strong>Total Tagihan: <span id="qrisTotalTagihan">Rp 0</span></strong></p>
-                </div>
-
-                <div id="tampilanCash" class="kotak-detail-bayar" style="display: none;">
-                    <div class="detail-cash">
-                        <div class="baris">
-                            <span>Total Belanja</span>
-                            <strong id="popupTotalTagihan">Rp 0</strong>
-                        </div>
-
-                        <div class="baris">
-                            <label for="inputUang">Uang Diterima</label>
-                            <!-- oninput menjalankan hitungKembalian() setiap kasir mengetik angka -->
-                            <input type="number" id="inputUang" class="input-uang" placeholder="0" min="0"
-                                oninput="hitungKembalian()">
-                        </div>
-
-                        <hr class="garis-pemisah">
-
-                        <div class="baris">
-                            <span>Kembalian</span>
-                            <strong id="popupKembalian">Rp 0</strong>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="wadah-tombol">
-                    <button type="button" class="tombol-konfirmasi" onclick="konfirmasiPembayaran()">
-                        Konfirmasi Pembayaran
-                    </button>
-                </div>
-            </form>
-        </aside>
+          <div class="wadah-tombol">
+            <button type="button" class="tombol-konfirmasi" onclick="konfirmasiPembayaran()">
+              Konfirmasi Pembayaran
+            </button>
+          </div>
+        </form>
+      </aside>
     </main>
 
-                <div id="modalPopup" class="popup-overlay" onclick="tutupPopupLuar(event)">
-                    <div class="popup-box">
-                        <div id="popupIcon" class="popup-icon">✓</div>
-                        <h3 id="popupJudul">Transaksi Berhasil</h3>
-                        <div id="popupIsi" class="popup-isi"></div>
-                        <button type="button" class="popup-tombol" onclick="tutupPopup()">Selesai</button>
-                    </div>
-                </div>
+  </div> <!-- Penutup div.layout -->
 
-    <script src="../profil/semuaprofil.js"></script>
-    <script src="transaksi.js"></script>
+  <!-- POP-UP MODAL TRANSAKSI -->
+  <div id="modalPopup" class="popup-overlay" onclick="tutupPopupLuar(event)">
+    <div class="popup-box">
+      <div id="popupIcon" class="popup-icon">✓</div>
+      <h3 id="popupJudul">Transaksi Berhasil</h3>
+      <div id="popupIsi" class="popup-isi"></div>
+      <button type="button" class="popup-tombol" onclick="tutupPopup()">Selesai</button>
+    </div>
+  </div>
+
+  <script src="../profil/semuaprofil.js"></script>
+  <script src="transaksi.js"></script>
 
 </body>
-
 </html>

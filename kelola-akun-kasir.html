@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Akun Kasir - Admin</title>
+  <link rel="stylesheet" href="Navigasi.css">
+  <link rel="stylesheet" href="kelelolaAkunKasir.css">
+</head>
+<body>
+  <div class="layout">
+
+   <!-- SIDEBAR -->
+    <header>
+      <div class="profile">
+        <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+        <h1>Profil (Admin)</h1>
+      </div>
+
+       <nav>
+    <ul>
+      <li><a href="beranda.html" class="navigasi">Beranda</a></li>
+      <li><a href="kelolabarang.html" class="navigasi">Kelola Data Barang</a></li>
+      <li><a href="transaksi.html" class="navigasi">Transaksi</a></li>
+      <li><a href="laporan-penjualan.html" class="navigasi">Laporan Penjualan</a></li>
+      <li><a href="kelola-akun-kasir.html" class="navigasi active">Kelola Akun Kasir</a></li>
+      <li><a href="login.html" class="navigasi">Keluar</a></li>
+     </ul>
+    </nav>
+    </header>
+
+     <!-- KONTEN UTAMA -->
+    <main class="konten">
+      <div class="toolbar">
+        <div class="cari-wrapper">
+          <svg class="ikon-cari" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <input type="text" id="inputCari" class="cari-input" placeholder="Cari username">
+        </div>
+        <button type="button" class="tombol-tambah" id="btnTambah">+</button>
+      </div>
+
+      <div class="tabel-wrap">
+        <table class="tabel" id="tabelKasir">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Peran</th>
+              <th>Shift</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-dob="12 - 03 - 1945" data-gender="Female" data-password="password123" data-phone="0812-3456-7890" data-email="evander@kasirku.com" data-initial="EM">
+              <td class="td-nama">Evander My Son Jeconiah</td>
+              <td>Kasir 1</td>
+              <td>Pagi</td>
+              <td><span class="status">Aktif</span></td>
+              <td>
+                <div class="aksi-group">
+                  <button type="button" class="btn-aksi btn-edit">Edit</button>
+                  <button type="button" class="btn-aksi btn-hapus">Hapus</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-dob="20 - 07 - 1998" data-gender="Male" data-password="password123" data-phone="0821-9876-5432" data-email="khalfan@kasirku.com" data-initial="KH">
+              <td class="td-nama">Khalfanigga</td>
+              <td>Kasir 2</td>
+              <td>Siang</td>
+              <td><span class="status">Aktif</span></td>
+              <td>
+                <div class="aksi-group">
+                  <button type="button" class="btn-aksi btn-edit">Edit</button>
+                  <button type="button" class="btn-aksi btn-hapus">Hapus</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-dob="05 - 11 - 2000" data-gender="Male" data-password="password123" data-phone="0856-1122-3344" data-email="danu@kasirku.com" data-initial="DC">
+              <td class="td-nama">Danu chealsearga</td>
+              <td>Kasir 2</td>
+              <td>Malam</td>
+              <td><span class="status">Aktif</span></td>
+              <td>
+                <div class="aksi-group">
+                  <button type="button" class="btn-aksi btn-edit">Edit</button>
+                  <button type="button" class="btn-aksi btn-hapus">Hapus</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-dob="15 - 08 - 1995" data-gender="Male" data-password="password123" data-phone="0877-5566-7788" data-email="argy@kasirku.com" data-initial="AG">
+              <td class="td-nama">Argy Gay</td>
+              <td>Kasir 1</td>
+              <td>Pagi</td>
+              <td><span class="status nonaktif">Nonaktif</span></td>
+              <td>
+                <div class="aksi-group">
+                  <button type="button" class="btn-aksi btn-edit">Edit</button>
+                  <button type="button" class="btn-aksi btn-hapus">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- PANEL KANAN: Detail / Form Edit & Tambah -->
+    <aside class="panel-kanan" id="panelKanan">
+      <!-- Mode View Detail -->
+      <div id="viewMode">
+        <div class="avatar" id="viewAvatar">EM</div>
+        <h2 id="viewNama">Evander My Son Jeconiah</h2>
+        <p id="viewPeran">Kasir 1</p>
+
+        <div class="detail">
+          <h3>Personal Detail</h3>
+          <dl>
+            <dt>Username</dt><dd id="detNama">Evander My Son Jeconiah</dd>
+            <dt>Date Of Birth</dt><dd id="detDob">12 - 03 - 1945</dd>
+            <dt>Gender</dt><dd id="detGender">Female</dd>
+            <dt>Password</dt><dd id="detPassword">••••••••</dd>
+            <dt>Phone Number</dt><dd id="detPhone">0812-3456-7890</dd>
+            <dt>E-Mail</dt><dd id="detEmail">evander@kasirku.com</dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Mode Form Edit / Tambah (Tersembunyi secara default) -->
+      <div id="formMode" style="display: none;">
+        <h2 id="formTitle" style="margin-bottom: 16px;">Edit Akun Kasir</h2>
+        <form id="formKasir" class="form-edit-kasir">
+          <div class="form-grup">
+            <label>Username</label>
+            <input type="text" id="inputNama" required>
+          </div>
+          <div class="form-grup">
+            <label>Peran</label>
+            <select id="inputPeran">
+              <option value="Kasir 1">Kasir 1</option>
+              <option value="Kasir 2">Kasir 2</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label>Shift</label>
+            <select id="inputShift">
+              <option value="Pagi">Pagi</option>
+              <option value="Siang">Siang</option>
+              <option value="Malam">Malam</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label>Status</label>
+            <select id="inputStatus">
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label>Tanggal Lahir</label>
+            <input type="text" id="inputDob" placeholder="12 - 03 - 1945">
+          </div>
+          <div class="form-grup">
+            <label>Gender</label>
+            <select id="inputGender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label>Password</label>
+            <input type="password" id="inputPassword" placeholder="Masukkan password baru">
+          </div>
+          <div class="form-grup">
+            <label>No Telepon</label>
+            <input type="text" id="inputPhone">
+          </div>
+          <div class="form-grup">
+            <label>E-Mail</label>
+            <input type="email" id="inputEmail">
+          </div>
+
+          <div class="form-aksi-btn">
+            <button type="submit" class="btn-simpan">Simpan</button>
+            <button type="button" class="btn-batal" id="btnBatal">Batal</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- JAVASCRIPT INTERAKTIF -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tbody = document.querySelector('#tabelKasir tbody');
+      const viewMode = document.getElementById('viewMode');
+      const formMode = document.getElementById('formMode');
+      const formKasir = document.getElementById('formKasir');
+      const formTitle = document.getElementById('formTitle');
+      const btnTambah = document.getElementById('btnTambah');
+      const btnBatal = document.getElementById('btnBatal');
+      const inputCari = document.getElementById('inputCari');
+
+      // Elemen View
+      const viewAvatar = document.getElementById('viewAvatar');
+      const viewNama = document.getElementById('viewNama');
+      const viewPeran = document.getElementById('viewPeran');
+      const detNama = document.getElementById('detNama');
+      const detDob = document.getElementById('detDob');
+      const detGender = document.getElementById('detGender');
+      const detPassword = document.getElementById('detPassword');
+      const detPhone = document.getElementById('detPhone');
+      const detEmail = document.getElementById('detEmail');
+
+      // Elemen Input Form
+      const inputNama = document.getElementById('inputNama');
+      const inputPeran = document.getElementById('inputPeran');
+      const inputShift = document.getElementById('inputShift');
+      const inputStatus = document.getElementById('inputStatus');
+      const inputDob = document.getElementById('inputDob');
+      const inputGender = document.getElementById('inputGender');
+      const inputPassword = document.getElementById('inputPassword');
+      const inputPhone = document.getElementById('inputPhone');
+      const inputEmail = document.getElementById('inputEmail');
+
+      let currentRow = null; 
+      let modeAksi = 'edit'; 
+
+      function getInisial(nama) {
+        return nama.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+      }
+
+      // 1. Klik baris tabel untuk melihat detail
+      tbody.addEventListener('click', function(e) {
+        const tr = e.target.closest('tr');
+        if (!tr) return;
+
+        if (e.target.classList.contains('btn-hapus')) {
+          if (confirm('Apakah Anda yakin ingin menghapus akun ini?')) {
+            tr.remove();
+            viewMode.style.display = 'block';
+            formMode.style.display = 'none';
+          }
+          return;
+        }
+
+        if (e.target.classList.contains('btn-edit')) {
+          modeAksi = 'edit';
+          currentRow = tr;
+          formTitle.textContent = 'Edit Akun Kasir';
+          
+          inputNama.value = tr.cells[0].textContent;
+          inputPeran.value = tr.cells[1].textContent;
+          inputShift.value = tr.cells[2].textContent;
+          inputStatus.value = tr.cells[3].textContent.trim();
+          inputDob.value = tr.dataset.dob || '';
+          inputGender.value = tr.dataset.gender || 'Female';
+          inputPassword.value = tr.dataset.password || '';
+          inputPhone.value = tr.dataset.phone || '';
+          inputEmail.value = tr.dataset.email || '';
+
+          viewMode.style.display = 'none';
+          formMode.style.display = 'block';
+          return;
+        }
+
+        viewMode.style.display = 'block';
+        formMode.style.display = 'none';
+
+        const nama = tr.cells[0].textContent;
+        const peran = tr.cells[1].textContent;
+        
+        viewAvatar.textContent = getInisial(nama);
+        viewNama.textContent = nama;
+        viewPeran.textContent = peran;
+        detNama.textContent = nama;
+        detDob.textContent = tr.dataset.dob || '-';
+        detGender.textContent = tr.dataset.gender || '-';
+        detPassword.textContent = tr.dataset.password ? '••••••••' : '-';
+        detPhone.textContent = tr.dataset.phone || '-';
+        detEmail.textContent = tr.dataset.email || '-';
+      });
+
+      // 2. Tombol Tambah diklik
+      btnTambah.addEventListener('click', function() {
+        modeAksi = 'tambah';
+        currentRow = null;
+        formTitle.textContent = 'Tambah Akun Kasir Baru';
+        formKasir.reset();
+
+        viewMode.style.display = 'none';
+        formMode.style.display = 'block';
+      });
+
+      // 3. Tombol Batal diklik
+      btnBatal.addEventListener('click', function() {
+        formMode.style.display = 'none';
+        viewMode.style.display = 'block';
+      });
+
+      // 4. Submit Form
+      formKasir.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nama = inputNama.value;
+        const peran = inputPeran.value;
+        const shift = inputShift.value;
+        const status = inputStatus.value;
+        const dob = inputDob.value;
+        const gender = inputGender.value;
+        const password = inputPassword.value;
+        const phone = inputPhone.value;
+        const email = inputEmail.value;
+        const inisial = getInisial(nama);
+        const statusClass = status === 'Aktif' ? '<span class="status">Aktif</span>' : '<span class="status nonaktif">Nonaktif</span>';
+
+        if (modeAksi === 'tambah') {
+          const newTr = document.createElement('tr');
+          newTr.dataset.dob = dob;
+          newTr.dataset.gender = gender;
+          newTr.dataset.password = password;
+          newTr.dataset.phone = phone;
+          newTr.dataset.email = email;
+          newTr.dataset.initial = inisial;
+
+          newTr.innerHTML = `
+            <td class="td-nama">${nama}</td>
+            <td>${peran}</td>
+            <td>${shift}</td>
+            <td>${statusClass}</td>
+            <td>
+              <div class="aksi-group">
+                <button type="button" class="btn-aksi btn-edit">Edit</button>
+                <button type="button" class="btn-aksi btn-hapus">Hapus</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(newTr);
+        } else if (modeAksi === 'edit' && currentRow) {
+          currentRow.cells[0].textContent = nama;
+          currentRow.cells[1].textContent = peran;
+          currentRow.cells[2].textContent = shift;
+          currentRow.cells[3].innerHTML = statusClass;
+
+          currentRow.dataset.dob = dob;
+          currentRow.dataset.gender = gender;
+          currentRow.dataset.password = password;
+          currentRow.dataset.phone = phone;
+          currentRow.dataset.email = email;
+        }
+
+        formMode.style.display = 'none';
+        viewMode.style.display = 'block';
+      });
+
+      // 5. Fitur Pencarian Username
+      inputCari.addEventListener('input', function() {
+        const keyword = inputCari.value.toLowerCase();
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const namaKasir = row.cells[0].textContent.toLowerCase();
+          if (namaKasir.includes(keyword)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Data Barang - Admin</title>
+  <link rel="stylesheet" href="kelolaBarang.css">
+  <link rel="stylesheet" href="Navigasi.css">
+</head>
+<body>
+  <div class="layout">
+
+   <!-- SIDEBAR (TIDAK DIUBAH) -->
+    <header>
+      <div class="profile">
+        <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+        <h1>Profil (Admin)</h1>
+      </div>
+
+      <nav>
+    <ul>
+      <li><a href="beranda.html" class="navigasi">Beranda</a></li>
+      <li><a href="kelolabarang.html" class="navigasi active">Kelola Data Barang</a></li>
+      <li><a href="transaksi.html" class="navigasi">Transaksi</a></li>
+      <li><a href="laporan-penjualan.html" class="navigasi">Laporan Penjualan</a></li>
+      <li><a href="kelola-akun-kasir.html" class="navigasi">Kelola Akun Kasir</a></li>
+      <li><a href="login.html" class="navigasi">Keluar</a></li>
+     </ul>
+    </nav>
+    </header>
+
+    <!-- AREA UTAMA KANAN -->
+    <div class="area-utama">
+      
+      <!-- Toolbar di Pojok Kanan Atas -->
+      <div class="toolbar">
+        <div class="cari">
+          <svg class="ikon-cari" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <input type="text" id="inputCari" class="cari-input" placeholder="Cari barang" aria-label="Cari barang">
+          <button type="button" class="cari-dropdown" aria-label="Pilihan pencarian">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="tombol-tambah" id="btnTambah" aria-label="Tambah barang">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Wrapper Tabel & Panel Kanan -->
+      <div class="konten-grid">
+        
+        <!-- KONTEN TABEL + PAGINATION -->
+        <main class="konten">
+          <div class="tabel-wrap">
+            <table class="tabel" id="tabelBarang">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Name</th>
+                  <th>Unit</th>
+                  <th>Price</th>
+                  <th>Sup</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><img class="foto-barang" src="beras.webp" alt="Beras"></td>
+                  <td>Beras</td>
+                  <td>3 KG</td>
+                  <td>Rp 44.000</td>
+                  <td>10</td>
+                  <td>
+                    <div class="aksi">
+                      <button type="button" class="btn-aksi btn-edit" aria-label="Edit">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                          <rect x="3" y="21" width="18" height="2"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M9 3h6l1 1h4v2H4V4h4l1-1zM5 8h14l-1 13H6L5 8zm4 2v9h2v-9H9zm4 0v9h2v-9h-2z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><img class="foto-barang" src="minyak.avif" alt="Minyak"></td>
+                  <td>Minyak</td>
+                  <td>1L</td>
+                  <td>Rp 21.000</td>
+                  <td>10</td>
+                  <td>
+                    <div class="aksi">
+                      <button type="button" class="btn-aksi btn-edit" aria-label="Edit">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                          <rect x="3" y="21" width="18" height="2"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M9 3h6l1 1h4v2H4V4h4l1-1zM5 8h14l-1 13H6L5 8zm4 2v9h2v-9H9zm4 0v9h2v-9h-2z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><img class="foto-barang" src="chiki.avif" alt="Chiki"></td>
+                  <td>Chiki</td>
+                  <td>Bungkus</td>
+                  <td>Rp 2.000</td>
+                  <td>10</td>
+                  <td>
+                    <div class="aksi">
+                      <button type="button" class="btn-aksi btn-edit" aria-label="Edit">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                          <rect x="3" y="21" width="18" height="2"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M9 3h6l1 1h4v2H4V4h4l1-1zM5 8h14l-1 13H6L5 8zm4 2v9h2v-9H9zm4 0v9h2v-9h-2z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><img class="foto-barang" src="malkis.webp" alt="Malkis"></td>
+                  <td>Malkis</td>
+                  <td>Bungkus</td>
+                  <td>Rp 1.000</td>
+                  <td>10</td>
+                  <td>
+                    <div class="aksi">
+                      <button type="button" class="btn-aksi btn-edit" aria-label="Edit">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                          <rect x="3" y="21" width="18" height="2"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                          <path d="M9 3h6l1 1h4v2H4V4h4l1-1zM5 8h14l-1 13H6L5 8zm4 2v9h2v-9H9zm4 0v9h2v-9h-2z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button type="button" class="page-arrow" aria-label="Sebelumnya">&lsaquo;</button>
+            <button type="button" class="page-num active">1</button>
+            <button type="button" class="page-num">2</button>
+            <button type="button" class="page-num">3</button>
+            <button type="button" class="page-num">4</button>
+            <button type="button" class="page-num">5</button>
+            <button type="button" class="page-num">6</button>
+            <button type="button" class="page-arrow" aria-label="Berikutnya">&rsaquo;</button>
+          </div>
+        </main>
+
+        <!-- PANEL KANAN (Form Tambah / Edit Barang) -->
+        <aside class="panel-kanan hidden" id="panelKanan">
+          <form class="form-barang" id="formBarang">
+            
+            <!-- Gambar Barang -->
+            <div class="form-group">
+              <label for="gambar-barang">Gambar Barang</label>
+              <label for="gambar-barang" class="upload-box" title="Pilih gambar">
+                <img id="preview-gambar" src="" alt="" style="display: none; max-width: 100%; max-height: 100%; object-fit: contain;">
+                <input type="file" id="gambar-barang" name="gambar" accept="image/*" hidden>
+              </label>
+            </div>
+
+            <!-- Nama Barang -->
+            <div class="form-group">
+              <label for="nama-barang">Nama Barang</label>
+              <input type="text" id="nama-barang" name="nama" placeholder="Masukkan Nama Barang" required>
+            </div>
+
+            <!-- Kategori -->
+            <div class="form-group">
+              <label for="kategori-barang">Kategori</label>
+              <select id="kategori-barang" name="kategori" required>
+                <option value="" disabled selected>Pilih Kategori</option>
+                <option value="sembako">Sembako</option>
+                <option value="makanan">Makanan Ringan</option>
+                <option value="minuman">Minuman</option>
+              </select>
+            </div>
+
+            <!-- Harga & Satuan (Sejajar) -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="harga-barang">Harga</label>
+                <div class="input-harga">
+                  <span>Rp.</span>
+                  <input type="number" id="harga-barang" name="harga" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="satuan-barang">Satuan</label>
+                <input type="text" id="satuan-barang" name="satuan" placeholder="cth: 3 KG" required>
+              </div>
+            </div>
+
+            <!-- Stock -->
+            <div class="form-group setengah">
+              <label for="stock-barang">Stock</label>
+              <input type="number" id="stock-barang" name="stock" required>
+            </div>
+
+            <!-- Tombol Simpan & Batal -->
+            <div class="form-aksi">
+              <button type="submit" class="btn-simpan">Simpan</button>
+              <button type="button" class="btn-batal" id="btnBatal">Batal</button>
+            </div>
+
+          </form>
+        </aside>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Panggil file JavaScript terpisah -->
+  <script src="kelelolaBarang.js"></script>
+</body>
+</html>

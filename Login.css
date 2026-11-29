@@ -1,0 +1,132 @@
+
+* {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 50px;
+}
+
+.login-form label {
+    text-align: left;
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.login-form input {
+    background-color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    padding: 15px 20px;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.login-form input::placeholder {
+    color: #9a9a9a;
+}
+
+.login-form input.kolom-salah {
+    border-color: #e74c3c;
+    background-color: #fdf2f2;
+}
+
+.button-login {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 70px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 60px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-login:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.peringatan {
+    display: none;
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.peringatan.tampil {
+    display: block;
+}
+
+@media screen and (max-width: 480px) {
+    .login-container {
+        padding: 15px;
+    }
+
+    .logo img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .login-form {
+        margin-top: 30px;
+    }
+
+    .login-form label {
+        font-size: 18px;
+    }
+
+    .login-form input {
+        padding: 12px 18px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .button-login {
+        font-size: 18px;
+        padding: 12px 50px;
+        margin-top: 30px;
+        width: 100%;
+    }
+}

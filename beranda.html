@@ -1,91 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda</title>
-    <link rel="stylesheet" href="beranda.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Admin</title>
+  <link rel="stylesheet" href="Navigasi.css">
+  <link rel="stylesheet" href="Beranda.css">
 </head>
-
 <body>
+  <div class="layout">
 
-
+    <!-- SIDEBAR -->
     <header>
-        <a href="../profil/profil.html" class="profile" style="text-decoration: none; color: inherit;">
-            <div class="fotoprofile" id="header-foto"></div>
-            <h1 id="header-nama">Profil (Kasir)</h1>
-        </a>
-        <nav>
-            <ul>
-                <li><a href="beranda.html" class="navigasi active">🏠 Beranda</a></li>
-                <li><a href="../transaksi/transaksi.html" class="navigasi">🛒 Transaksi</a></li>
-                <li><a href="../laporanpenjualan/laporan1.html" class="navigasi">📊 Laporan Penjualan</a></li>
-                <li class="item-keluar"><a href="../halamanlogin/halamanlogin.html" class="navigasi" id="keluar">🚪 Keluar</a></li>
-            </ul>
-        </nav>
+      <div class="profile">
+        <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+        <h1>Profil (Admin)</h1>
+      </div>
+
+     <nav>
+    <ul>
+      <li><a href="beranda.html" class="navigasi active">Beranda</a></li>
+      <li><a href="kelolabarang.html" class="navigasi">Kelola Data Barang</a></li>
+      <li><a href="transaksi.html" class="navigasi">Transaksi</a></li>
+      <li><a href="laporan-penjualan.html" class="navigasi">Laporan Penjualan</a></li>
+      <li><a href="kelola-akun-kasir.html" class="navigasi">Kelola Akun Kasir</a></li>
+      <li><a href="login.html" class="navigasi">Keluar</a></li>
+    </ul>
+    </nav>
     </header>
 
-    <div class="dashboard-inner">
-    <!-- Header Ringkas -->
-    <div class="dash-header">
-        <div>
-            <h2>Ringkasan Kasir</h2>
-            <p>Pantau aktivitas toko hari ini</p>
-        </div>
-        <span class="dash-date">Kamis, 26 November 2026</span>
-    </div>
+    <!-- KONTEN UTAMA DASHBOARD -->
+    <main class="konten">
+      <div class="dashboard-inner">
+          <!-- Header Ringkas -->
+          <div class="dash-header">
+              <div>
+                  <h2>Ringkasan Admin</h2>
+                  <p>Pantau aktivitas dan data toko hari ini</p>
+              </div>
+              <span class="dash-date">Kamis, 26 November 2026</span>
+          </div>
 
-    <div class="dash-banner">
-        <div class="dash-banner-text">
-            <span class="dash-tag">SISTEM POINT OF SALE</span>
-            <h1>Selamat Datang di KELONTONGIN</h1>
-            <p>Siap melayani transaksi pelanggan dengan cepat dan akurat.</p>
-        </div>
-        <a href="../transaksi/transaksi.html" class="dash-btn-primary">+ Transaksi Baru</a>
-    </div>
+          <!-- Banner Sambutan Modern -->
+          <div class="dash-banner">
+              <div class="dash-banner-text">
+                  <span class="dash-tag">PANEL ADMINISTRATOR</span>
+                  <h1>Selamat Datang, Admin</h1>
+                  <p>Kelola data barang, laporan, dan akun kasir dengan mudah.</p>
+              </div>
+              <a href="kelolabarang.html" class="dash-btn-primary">+ Kelola Barang</a>
+          </div>
 
-    <div class="dash-stats">
-        <div class="dash-card">
-            <span class="dash-label">Pendapatan Hari Ini</span>
-            <h3 class="dash-value">Rp 115.000</h3>
-            <span class="dash-trend positive">↑ 12% dari kemarin</span>
-        </div>
-        <div class="dash-card">
-            <span class="dash-label">Total Transaksi</span>
-            <h3 class="dash-value">38 Struk</h3>
-            <span class="dash-trend">Shift aktif saat ini</span>
-        </div>
-        <div class="dash-card">
-            <span class="dash-label">Produk Terjual</span>
-            <h3 class="dash-value">114 Item</h3>
-            <span class="dash-trend">Terlaris: Sembako</span>
-        </div>
-    </div>
+          <!-- Kartu Statistik -->
+          <div class="dash-stats">
+              <div class="dash-card">
+                  <span class="dash-label">Pendapatan Hari Ini</span>
+                  <h3 class="dash-value">Rp 1.450.000</h3>
+                  <span class="dash-trend positive">↑ 12% dari kemarin</span>
+              </div>
+              <div class="dash-card">
+                  <span class="dash-label">Total Transaksi</span>
+                  <h3 class="dash-value">38 Struk</h3>
+                  <span class="dash-trend">Semua kasir aktif</span>
+              </div>
+              <div class="dash-card">
+                  <span class="dash-label">Produk Terjual</span>
+                  <h3 class="dash-value">114 Item</h3>
+                  <span class="dash-trend">Terlaris: Sembako</span>
+              </div>
+          </div>
 
-    <h4 class="dash-subtitle">Akses Cepat</h4>
-    <div class="dash-actions">
-        <a href="../transaksi/transaksi.html" class="dash-action-item">
-            <div class="dash-icon">🛒</div>
-            <div>
-                <strong>Mulai Kasir</strong>
-                <p>Input belanjaan pelanggan</p>
-            </div>
-        </a>
-        <a href="../laporanpenjualan/laporan1.html" class="dash-action-item">
-            <div class="dash-icon">📊</div>
-            <div>
-                <strong>Laporan Penjualan</strong>
-                <p>Cek riwayat & tutup kasir</p>
-            </div>
-        </a>
-    </div>
-</div>
+          <!-- Pintasan Cepat -->
+          <h4 class="dash-subtitle">Akses Cepat Admin</h4>
+          <div class="dash-actions">
+              <a href="kelolabarang.html" class="dash-action-item">
+                  <div class="dash-icon">📦</div>
+                  <div>
+                      <strong>Kelola Data Barang</strong>
+                      <p>Tambah, edit, atau hapus stok barang</p>
+                  </div>
+              </a>
+              <a href="laporan-penjualan.html" class="dash-action-item">
+                  <div class="dash-icon">📊</div>
+                  <div>
+                      <strong>Laporan Penjualan</strong>
+                      <p>Cek rekapitulasi keuangan toko</p>
+                  </div>
+              </a>
+          </div>
+      </div>
+    </main>
 
-
-
-    <script src="../profil/semuaprofil.js"></script>
+  </div>
 </body>
-
 </html>

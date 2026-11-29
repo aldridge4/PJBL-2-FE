@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barang Terlaris - Admin</title>
+    <!-- Ikon Modern Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="laporan-penjualan.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR ADMIN -->
+    <header>
+        <div class="profile">
+            <img class="fotoprofile" src="Foto admin.jpg" alt="Foto admin">
+            <h1>Profil (Admin)</h1>
+        </div>
+           <nav>
+    <ul>
+      <li><a href="beranda.html" class="navigasi">Beranda</a></li>
+      <li><a href="kelolabarang.html" class="navigasi">Kelola Data Barang</a></li>
+      <li><a href="transaksi.html" class="navigasi">Transaksi</a></li>
+      <li><a href="laporan-penjualan.html" class="navigasi active">Laporan Penjualan</a></li>
+      <li><a href="kelola-akun-kasir.html" class="navigasi">Kelola Akun Kasir</a></li>
+      <li><a href="login.html" class="navigasi">Keluar</a></li>
+    </ul>
+        </nav> 
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        <!-- BAR ATAS -->
+        <div class="atas">
+            <div>
+                <h2 class="judul">Laporan Penjualan</h2>
+                <p class="subjudul" id="label-periode">Menampilkan peringkat barang: <strong>Hari Ini (28 Nov 2026)</strong></p>
+            </div>
+            
+            <div class="kontrol-kanan">
+                <!-- Filter Periode -->
+                <div class="filter-periode" role="group" aria-label="Filter Periode Laporan">
+                    <button type="button" class="btn-periode active" data-periode="harian">Harian</button>
+                    <button type="button" class="btn-periode" data-periode="mingguan">Mingguan</button>
+                    <button type="button" class="btn-periode" data-periode="bulanan">Bulanan</button>
+                </div>
+
+                <div class="divider-vertikal"></div>
+
+                <!-- Sub-menu halaman -->
+                <div class="nav">
+                    <a href="laporan-penjualan.html" class="pindah">Riwayat Transaksi</a>
+                    <a href="laporan-penjualan2.html" class="pindah active">Barang Terlaris</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 KARTU RINGKASAN -->
+        <div class="baris">
+            <div class="kotakpenjualan">
+                <span class="tulisanatas">Produk Paling Laris</span>
+                <span class="tulisaninti" id="produk-utama" style="font-size: 20px;">Beras 5KG</span>
+            </div>
+
+            <div class="kotakpenjualan">
+                <span class="tulisanatas">Total Item Terjual</span>
+                <span class="tulisaninti" id="total-terjual">114 Pcs</span>
+            </div>
+
+            <div class="kotakpenjualan">
+                <span class="tulisanatas">Kategori Terfavorit</span>
+                <span class="tulisaninti" id="kategori-favorit" style="font-size: 20px;">Sembako</span>
+            </div>
+        </div>
+
+        <!-- TABEL BARANG TERLARIS -->
+        <div class="tabel">
+            <div class="tabelpenjualan">
+                <div class="tabel-header-flex">
+                    <h3 id="judul-tabel">Peringkat Barang Terlaris (Harian)</h3>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Peringkat</th>
+                            <th style="width: 35%;">Nama Produk</th>
+                            <th style="width: 25%;">Kategori</th>
+                            <th style="width: 25%;">Terjual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-terlaris">
+                        <!-- Data otomatis diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT TABEL BARANG TERLARIS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const dataBarangTerlaris = {
+                harian: {
+                    label: 'Hari Ini (28 Nov 2026)',
+                    produkUtama: 'Beras 5KG',
+                    totalTerjual: '114 Pcs',
+                    kategoriFavorit: 'Sembako',
+                    judulTabel: 'Peringkat Barang Terlaris (Harian)',
+                    rows: [
+                        { rank: '#1', nama: 'Beras Premium 5KG', kategori: 'Sembako', terjual: '28 Pcs' },
+                        { rank: '#2', nama: 'Minyak Goreng 2L', kategori: 'Sembako', terjual: '24 Pcs' },
+                        { rank: '#3', nama: 'Telur Ayam 1 Rak', kategori: 'Sembako', terjual: '19 Pcs' },
+                        { rank: '#4', nama: 'Gula Pasir 1KG', kategori: 'Sembako', terjual: '15 Pcs' }
+                    ]
+                },
+                mingguan: {
+                    label: 'Minggu Ini (22 - 28 Nov 2026)',
+                    produkUtama: 'Beras 10KG & 5KG',
+                    totalTerjual: '742 Pcs',
+                    kategoriFavorit: 'Sembako',
+                    judulTabel: 'Peringkat Barang Terlaris (Mingguan)',
+                    rows: [
+                        { rank: '#1', nama: 'Beras Premium 10KG', kategori: 'Sembako', terjual: '142 Pcs' },
+                        { rank: '#2', nama: 'Minyak Goreng 5L', kategori: 'Sembako', terjual: '118 Pcs' },
+                        { rank: '#3', nama: 'Mie Instan Dus', kategori: 'Makanan Ringan', terjual: '95 Pcs' },
+                        { rank: '#4', nama: 'Kopi Kapal Api 380g', kategori: 'Minuman', terjual: '84 Pcs' }
+                    ]
+                },
+                bulanan: {
+                    label: 'Bulan Ini (November 2026)',
+                    produkUtama: 'Paket Sembako Lengkap',
+                    totalTerjual: '3.290 Pcs',
+                    kategoriFavorit: 'Sembako & Kebutuhan Pokok',
+                    judulTabel: 'Peringkat Barang Terlaris (Bulanan)',
+                    rows: [
+                        { rank: '#1', nama: 'Paket Sembako Lengkap', kategori: 'Paket Bundling', terjual: '620 Pcs' },
+                        { rank: '#2', nama: 'Beras Premium 5KG', kategori: 'Sembako', terjual: '540 Pcs' },
+                        { rank: '#3', nama: 'Minyak Goreng 2L', kategori: 'Sembako', terjual: '480 Pcs' },
+                        { rank: '#4', nama: 'Susu UHT 1L', kategori: 'Minuman', terjual: '390 Pcs' }
+                    ]
+                }
+            };
+
+            const tombolPeriode = document.querySelectorAll('.btn-periode');
+            const labelPeriode = document.getElementById('label-periode');
+            const produkUtama = document.getElementById('produk-utama');
+            const totalTerjual = document.getElementById('total-terjual');
+            const kategoriFavorit = document.getElementById('kategori-favorit');
+            const judulTabel = document.getElementById('judul-tabel');
+            const tbody = document.getElementById('tabel-terlaris');
+
+            function renderTerlaris(periode) {
+                const data = dataBarangTerlaris[periode];
+                if (!data) return;
+
+                labelPeriode.innerHTML = `Menampilkan peringkat barang: <strong>${data.label}</strong>`;
+                produkUtama.textContent = data.produkUtama;
+                totalTerjual.textContent = data.totalTerjual;
+                kategoriFavorit.textContent = data.kategoriFavorit;
+                judulTabel.textContent = data.judulTabel;
+
+                tbody.innerHTML = '';
+                data.rows.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><span class="badge-id">${item.rank}</span></td>
+                        <td style="font-weight: 600; color: #0f172a;">${item.nama}</td>
+                        <td>${item.kategori}</td>
+                        <td class="teks-harga">${item.terjual}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            tombolPeriode.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    tombolPeriode.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const periodeDipilih = this.getAttribute('data-periode');
+                    renderTerlaris(periodeDipilih);
+                });
+            });
+
+            renderTerlaris('harian');
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,653 @@
+/* =====================================================
+   laporan-penjualan.css - Desain Halaman Laporan (Admin)
+   ===================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    display: flex;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* === SIDEBAR === */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    padding: 30px 24px;
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid #e5e7eb;
+    z-index: 100;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.fotoprofile {
+    width: 38px;
+    height: 38px;
+    background-color: #d1d5db;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 16px;
+    color: #000000;
+    font-weight: bold;
+    margin: 0;
+}
+
+header nav {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+header nav ul li:last-child {
+    margin-top: auto;
+}
+
+* {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    padding: 30px 24px;
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid #e5e7eb;
+    z-index: 100;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.fotoprofile {
+    width: 35px;
+    height: 35px;
+    background-color: #d1d5db;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+header h1 {
+    font-size: 16px;
+    color: #000000;
+    font-weight: bold;
+}
+
+header nav {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 16px;
+    height: 100%;
+}
+
+header nav ul li:last-child {
+    margin-top: auto;
+}
+
+.navigasi {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    cursor: pointer;
+    padding: 8px 12px;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.navigasi::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+/* 1. Ikon Beranda (li ke-1) */
+header nav ul li:nth-child(1) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+}
+
+/* 2. Ikon Kelola Data Barang (li ke-2) */
+header nav ul li:nth-child(2) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E");
+}
+
+/* 3. Ikon Transaksi (li ke-3) */
+header nav ul li:nth-child(3) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'/%3E%3Ccircle cx='20' cy='21' r='1'/%3E%3Cpath d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'/%3E%3C/svg%3E");
+}
+
+/* 4. Ikon Laporan Penjualan (li ke-4) */
+header nav ul li:nth-child(4) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='20' x2='18' y2='10'/%3E%3Cline x1='12' y1='20' x2='12' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='14'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='20' x2='18' y2='10'/%3E%3Cline x1='12' y1='20' x2='12' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='14'/%3E%3C/svg%3E");
+}
+
+/* 5. Ikon Kelola Akun Kasir (li ke-5) */
+header nav ul li:nth-child(5) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+}
+
+/* 6. Ikon Keluar (li ke-6 / terakhir) */
+header nav ul li:nth-child(6) .navigasi::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E");
+}
+
+.navigasi.active,
+.navigasi:hover {
+    color: #064e3b;
+    font-weight: bold;
+    background-color: #eefaf7;
+    border-radius: 8px;
+}
+
+header nav ul li:last-child .navigasi:hover {
+    color: #dc2626;
+    background-color: #fef2f2;
+}
+
+/* === KONTEN UTAMA === */
+.main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: calc(100vw - 260px);
+    box-sizing: border-box;
+}
+
+/* === BAR ATAS === */
+.atas {
+    width: 100%;
+    min-height: 76px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 14px 24px;
+    background-color: #ffffff;
+}
+
+.judul {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0e8163;
+}
+
+.subjudul {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.kontrol-kanan {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-periode {
+    display: inline-flex;
+    background-color: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    gap: 4px;
+}
+
+.btn-periode {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-periode:hover {
+    color: #0f172a;
+}
+
+.btn-periode.active {
+    background-color: #0e8163;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.divider-vertikal {
+    width: 1px;
+    height: 24px;
+    background-color: #e2e8f0;
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+}
+
+.pindah {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+    color: #64748b;
+}
+
+.pindah:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.pindah.active {
+    color: #064e3b;
+    font-weight: 600;
+    background-color: #eefaf7;
+}
+
+/* === 3 KARTU RINGKASAN === */
+.baris {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+}
+
+.kotakpenjualan {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tulisanatas {
+    font-weight: 500;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.tulisaninti {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+}
+
+#pendapatan {
+    color: #0e8163;
+}
+
+/* === TABEL === */
+.tabel {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tabelpenjualan {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.tabel-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-bottom: 16px;
+}
+
+.tabelpenjualan h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 12px 16px;
+    text-align: left;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge-id {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-kasir {
+    background-color: #eefaf7;
+    color: #064e3b;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.teks-harga {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* =====================================================
+   PENCARIAN TANGGAL, FILTER KASIR, DAN PESAN ERROR
+   (dipakai di Mingguan & Bulanan; filter kasir di semua periode)
+   ===================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* === JUDUL TABEL + INFO JUMLAH HASIL === */
+.judul-tabel-wrap {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-hasil {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* === TOOLBAR FILTER DI KANAN HEADER TABEL === */
+.toolbar-tabel {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-tanggal {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* === LABEL + INPUT / SELECT === */
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.filter-item input,
+.filter-item select {
+    height: 36px;
+    min-width: 150px;
+    padding: 0 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.filter-item input:focus-visible,
+.filter-item select:focus-visible {
+    outline: none;
+    border-color: #0e8163;
+    box-shadow: 0 0 0 3px rgba(14, 129, 99, 0.15);
+}
+
+/* === TOMBOL CARI & RESET === */
+.btn-cari,
+.btn-reset {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-cari {
+    border: 1px solid #0e8163;
+    background-color: #0e8163;
+    color: #ffffff;
+}
+
+.btn-cari:hover {
+    background-color: #064e3b;
+    border-color: #064e3b;
+}
+
+.btn-reset {
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #64748b;
+}
+
+.btn-reset:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.btn-cari:focus-visible,
+.btn-reset:focus-visible {
+    outline: 2px solid #0e8163;
+    outline-offset: 2px;
+}
+
+/* === PESAN ERROR === */
+.pesan-error {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+/* === LEBAR KOLOM TABEL === */
+th.id { width: 13%; }
+th.waktu { width: 21%; }
+th.kasir { width: 12%; }
+th.nama { width: 30%; }
+th.jumlah { width: 10%; }
+th.harga { width: 14%; }
+
+/* === BARIS KOSONG (saat filter tidak menemukan data) === */
+.baris-kosong {
+    text-align: center;
+    padding: 28px 16px;
+    color: #94a3b8;
+    white-space: normal;
+}
+
+/* === TABEL BISA DIGESER DI LAYAR SEMPIT === */
+/* Di layar kecil (mis. 1024px) kolom tetap terbaca karena tabel punya lebar minimum
+   dan wrapper .tabel-scroll akan memunculkan scrollbar horizontal */
+.tabel-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabel-scroll table {
+    min-width: 880px;
+}
+
+/* === BAR ATAS TIDAK BERUBAH TINGGI SAAT GANTI PERIODE ATAU FILTER ===
+   Lebar blok judul dipatok dari dasar (bukan dari panjang teks), sehingga bar
+   tidak pindah ke dua baris hanya karena label periode lebih panjang. */
+.atas > div:first-child {
+    flex: 1 1 0;
+    min-width: 200px;
+}
+
+/* Tinggi bar dipatok agar tetap sama walaupun keterangan periode turun ke dua baris */
+.atas {
+    min-height: 88px;
+}
+
+/* Nama periode tidak boleh terputus di tengah, misalnya "(22 - 28 Nov" lalu "2026)" */
+.subjudul strong {
+    white-space: nowrap;
+}
+
+/* === HEADER TABEL: toolbar selalu di baris sendiri di bawah judul ===
+   Supaya tinggi header tidak berubah saat pindah periode (form tanggal muncul). */
+.tabel-header-flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+/* === ANGKA KARTU TIDAK PINDAH BARIS ===
+   Kartu tidak boleh berubah tinggi hanya karena angkanya lebih panjang. */
+.tulisaninti {
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    .tulisaninti {
+        font-size: 22px;
+    }
+}
+
+/* === FILTER TABEL RATA KANAN (di baris sendiri, di bawah judul) === */
+.toolbar-tabel {
+    justify-content: flex-end;
+}

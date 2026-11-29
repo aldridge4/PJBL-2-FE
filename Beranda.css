@@ -1,0 +1,243 @@
+/* =====================================================
+   Dashboard Admin Styling (Beranda.css)
+   ===================================================== */
+
+* {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+}
+
+/* Layout Utama menggunakan Grid */
+.layout {
+  display: grid;
+  grid-template-columns: 263px 1fr;
+  min-height: 100vh;
+  background: #f8fafc;
+  width: 100vw; /* Memastikan layout selebar layar penuh */
+}
+
+/* Sidebar di Kiri */
+.layout > header {
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #fff;
+}
+
+/* Area Konten di Kanan (Dibuat full agar mengisi sisa grid 1fr) */
+.konten {
+  grid-column: 2;
+  width: 100%;
+  padding: 30px 40px;
+  background: #d9d9d9;
+}
+
+/* Wrapper dalam agar elemen tertata rapi memenuhi lebar kanan */
+.dashboard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%; /* Memastikan tidak ada batasan lebar yang menahan */
+}
+
+/* Header Ringkas */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 16px;
+  width: 100%;
+}
+
+.dash-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dash-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #666666;
+}
+
+.dash-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555555;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Banner Sambutan Modern */
+.dash-banner {
+  background: linear-gradient(135deg, #163822 0%, #264234 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(22, 56, 34, 0.15);
+}
+
+.dash-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #34c759;
+  text-transform: uppercase;
+}
+
+.dash-banner h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dash-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: #d0d7d3;
+}
+
+.dash-btn-primary {
+  background-color: #34c759;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.dash-btn-primary:hover {
+  background-color: #2db34e;
+  transform: translateY(-1px);
+}
+
+/* Kartu Statistik (3 Kolom Merata) */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.dash-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eaeaea;
+  width: 100%;
+}
+
+.dash-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dash-value {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dash-trend {
+  font-size: 11px;
+  color: #777777;
+}
+
+.dash-trend.positive {
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* Subtitle Akses Cepat */
+.dash-subtitle {
+  margin: 10px 0 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+}
+
+/* Pintasan Cepat (2 Kolom Merata) */
+.dash-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.dash-action-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.dash-action-item:hover {
+  border-color: #34c759;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dash-icon {
+  width: 44px;
+  height: 44px;
+  background-color: #f0f7f2;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.dash-action-item strong {
+  display: block;
+  font-size: 14px;
+  color: #111111;
+  margin-bottom: 2px;
+}
+
+.dash-action-item p {
+  margin: 0;
+  font-size: 12px;
+  color: #666666;
+}

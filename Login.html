@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Kelontongin</title>
+    <link rel="stylesheet" href="Login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo Kelontongin">
+        </div>
+
+        <form class="login-form" action="beranda.html" novalidate>
+            <label for="username">USERNAME</label>
+            <input type="text" id="username" name="username" placeholder="Masukan Username Di Sini">
+
+            <label for="password">PASSWORD</label>
+            <input type="password" id="password" name="password" placeholder="Masukan Password Di Sini">
+
+            <p class="peringatan" id="peringatan"></p>
+
+            <button type="submit" class="button-login">Login</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.querySelector('.login-form');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const peringatan = document.getElementById('peringatan');
+
+        form.addEventListener('submit', function (e) {
+            let kosong = [];
+
+            if (username.value.trim() === '') kosong.push('Username');
+            if (password.value.trim() === '') kosong.push('Password');
+
+            if (kosong.length > 0) {
+                e.preventDefault();
+                peringatan.textContent = kosong.join(' dan ') + ' harus diisi dulu!';
+                peringatan.classList.add('tampil');
+
+                username.classList.toggle('kolom-salah', username.value.trim() === '');
+                password.classList.toggle('kolom-salah', password.value.trim() === '');
+            }
+        });
+        username.addEventListener('input', function () {
+            this.classList.remove('kolom-salah');
+            peringatan.classList.remove('tampil');
+        });
+        password.addEventListener('input', function () {
+            this.classList.remove('kolom-salah');
+            peringatan.classList.remove('tampil');
+        });
+    </script>
+</body>
+
+</html>
